@@ -25,9 +25,11 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Rename APK to Geo.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Geo.apk
+      - name: Upload Geo.apk
         uses: actions/upload-artifact@v5
         with:
-          name: VirusText-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Geo.apk
+          path: app/build/outputs/apk/debug/Geo.apk
           if-no-files-found: error
