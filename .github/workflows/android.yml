@@ -6,30 +6,25 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-      - name: Set up JDK 17
-        uses: actions/setup-java@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
-      - name: Rename APK to Geo.apk
-        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Geo.apk
-      - name: Upload Geo.apk
-        uses: actions/upload-artifact@v5
-        with:
-          name: Geo.apk
-          path: app/build/outputs/apk/debug/Geo.apk
-          if-no-files-found: error
+      - run: gradle --no-daemon assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Geo.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.1-beta Geo.apk --target "$GITHUB_SHA" --prerelease --title "Geometry v1.1-beta" --notes "Game lompat sederhana. Membuat file teks Virus/virus.txt di folder aplikasi." \
+          || gh release upload v1.1-beta Geo.apk --clobber
