@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.andr34s2018.virustext'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.andr34s2018.virustext'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0-beta'
+    }
+}
